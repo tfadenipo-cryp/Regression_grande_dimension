@@ -29,7 +29,9 @@ editor_options:
   markdown:
     wrap: sentence
 ---
-
+```{r setup-java, include=FALSE}
+Sys.setenv(JAVA_HOME = "C:/Program Files/Eclipse Adoptium/jdk-8.0.382.5-hotspot")
+```
 \newpage
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
@@ -38,16 +40,21 @@ knitr::opts_chunk$set(echo = TRUE)
 
 
 \newpage
-
 # Introduction
 
-Le béton est un matériau très utilisé dans la construction, car il est solide, résistant dans le temps et peut être façonné facilement. Parmi ses propriétés, la résistance à la compression est la plus importante. Elle correspond à la capacité du béton à supporter une charge sans se casser. C’est cette résistance qui garantit la stabilité et la durabilité des ouvrages.
+Le béton est un matériau très utilisé dans la construction, car il est solide, résistant dans le temps et peut être façonné facilement.
+Parmi ses propriétés, la résistance à la compression est la plus importante.
+Elle correspond à la capacité du béton à supporter une charge sans se casser.
+C’est cette résistance qui garantit la stabilité et la durabilité des ouvrages.
 
-Cette résistance dépend de plusieurs facteurs : la quantité de ciment, d’eau, de granulats, d’adjuvants (ou additifs), mais aussi de l’âge du béton. Chaque composant joue un rôle, et c’est souvent leur combinaison qui influence le résultat final. Comprendre ces effets est essentiel pour concevoir un béton performant.
+Cette résistance dépend de plusieurs facteurs : la quantité de ciment, d’eau, de granulats, d’adjuvants (ou additifs), mais aussi de l’âge du béton.
+Chaque composant joue un rôle, et c’est souvent leur combinaison qui influence le résultat final.
+Comprendre ces effets est essentiel pour concevoir un béton performant.
 
-Dans ce travail, on cherche à identifier les facteurs qui ont un impact sur la résistance du béton à la compression, à partir de données mesurées en laboratoire. 
+Dans ce travail, on cherche à identifier les facteurs qui ont un impact sur la résistance du béton à la compression, à partir de données mesurées en laboratoire.
 
-On commence d’abord par une revue empirique qui présente ce que disent les études sur les effets des différents composants du béton. Ensuite, on passe à l’analyse des résultats obtenus avec notre modèle linéaire.
+On commence d’abord par une revue empirique qui présente ce que disent les études sur les effets des différents composants du béton.
+Ensuite, on passe à l’analyse des résultats obtenus avec notre modèle linéaire.
 
 # Developpemnt
 
@@ -112,49 +119,66 @@ Selon les observations présentées dans un mémoire de recherche intitulé “I
 Typiquement, un saut d’environ 10 MPa (environ 50 %) est constaté entre 2 et 7 jours.
 Après ce cap, le rythme de durcissement ralentit, mais on atteint souvent plus de 90 % de la résistance finale à 28 jours.
 
-
-## Resulats des travaux 
+## Resulats des travaux
 
 Nous présentons ici les résultats obtenus avec le modèle final, construit en combinant plusieurs approches : une sélection exhaustive guidée par les critères AIC et BIC, une analyse descriptive (analyse univariée, bivariée et multivariée via l’ACP), ainsi que des éléments issus de la littérature.
 
-La base de données initiale comptait 1030 observations et 9 variables numériques. Après traitement des valeurs aberrantes (notamment pour age et super_plast), elle a été réduite à 961 observations.  
+La base de données initiale comptait 1030 observations et 9 variables numériques.
+Après traitement des valeurs aberrantes (notamment pour age et super_plast), elle a été réduite à 961 observations.
 
-Comme le nombre de variables explicatives était relativement limité (huit au total), une approche exhaustive a pu être appliquée sans contrainte particulière. Cette méthode a permis d’évaluer l’ensemble des modèles sans interactions à l’aide des critères AIC et BIC. Le modèle a ensuite été complété par l’ajout de termes d’interaction et d’un effet quadratique, guidé par l’analyse descriptive et la littérature.
+Comme le nombre de variables explicatives était relativement limité (huit au total), une approche exhaustive a pu être appliquée sans contrainte particulière.
+Cette méthode a permis d’évaluer l’ensemble des modèles sans interactions à l’aide des critères AIC et BIC.
+Le modèle a ensuite été complété par l’ajout de termes d’interaction et d’un effet quadratique, guidé par l’analyse descriptive et la littérature.
 
-La variable cement (ciment) est fortement significative avec un effet positif (coefficient estimé à 0.097). Cela confirme que plus on augmente la quantité de ciment, plus la résistance à la compression augmente. Ce résultat est en accord avec la littérature, notamment Mehta et Monteiro (2014), qui ont montré que le ciment est un facteur clé de la résistance, surtout dans les premiers jours.
+La variable cement (ciment) est fortement significative avec un effet positif (coefficient estimé à 0.097).
+Cela confirme que plus on augmente la quantité de ciment, plus la résistance à la compression augmente.
+Ce résultat est en accord avec la littérature, notamment Mehta et Monteiro (2014), qui ont montré que le ciment est un facteur clé de la résistance, surtout dans les premiers jours.
 
-L’interaction age * cement est aussi significative (coefficient de 0.00041). Cela veut dire que l’effet du ciment sur la résistance dépend du temps : plus le béton vieillit, plus cet effet devient important.
+L’interaction age \* cement est aussi significative (coefficient de 0.00041).
+Cela veut dire que l’effet du ciment sur la résistance dépend du temps : plus le béton vieillit, plus cet effet devient important.
 
-La variable age seule est également significative (0.093). Cela confirme ce qu’indiquent Neville (2011) et Mindess et Young (2019) : la résistance du béton augmente avec le temps, surtout durant les 28 premiers jours, grâce à la poursuite du processus d’hydratation du ciment.
+La variable age seule est également significative (0.093).
+Cela confirme ce qu’indiquent Neville (2011) et Mindess et Young (2019) : la résistance du béton augmente avec le temps, surtout durant les 28 premiers jours, grâce à la poursuite du processus d’hydratation du ciment.
 
-Le blast_furnace (laitier de haut fourneau) a un effet positif (0.054) et très significatif. Cela reflète bien son rôle connu : il a peu d’impact au début, mais renforce le béton progressivement. L’interaction age * blast_furnace (0.00089) est aussi significative, ce qui montre que cet effet s’accentue avec le temps, comme le soulignent les travaux de Jin et al. (2003).
+Le blast_furnace (laitier de haut fourneau) a un effet positif (0.054) et très significatif.
+Cela reflète bien son rôle connu : il a peu d’impact au début, mais renforce le béton progressivement.
+L’interaction age \* blast_furnace (0.00089) est aussi significative, ce qui montre que cet effet s’accentue avec le temps, comme le soulignent les travaux de Jin et al. (2003).
 
-Concernant fly_ash (cendres volantes), son effet seul est positif (0.014) mais faiblement significatif (p = 0.10). Par contre, l’interaction age * fly_ash est bien significative (0.00093), ce qui veut dire que les cendres volantes contribuent davantage à la résistance avec le temps. Cela correspond aux observations dans la littérature qui indiquent un effet lent mais croissant.
+Concernant fly_ash (cendres volantes), son effet seul est positif (0.014) mais faiblement significatif (p = 0.10).
+Par contre, l’interaction age \* fly_ash est bien significative (0.00093), ce qui veut dire que les cendres volantes contribuent davantage à la résistance avec le temps.
+Cela correspond aux observations dans la littérature qui indiquent un effet lent mais croissant.
 
-L’eau a été centrée avant d’ajouter le terme au carré, pour éviter les problèmes de colinéarité entre water et water². Le coefficient de water_c est négatif (-0.295), ce qui montre que lorsque la quantité d’eau augmente, la résistance diminue. Le terme water_c² est positif (0.00168), ce qui indique que l’effet de l’eau n’est pas linéaire. Cela signifie qu’à très faibles ou très fortes doses, l’impact sur la résistance varie. Ce résultat est cohérent avec la notion de rapport eau/ciment, souvent citée dans la littérature, où trop ou pas assez d’eau nuit à la performance du béton.
+L’eau a été centrée avant d’ajouter le terme au carré, pour éviter les problèmes de colinéarité entre water et water².
+Le coefficient de water_c est négatif (-0.295), ce qui montre que lorsque la quantité d’eau augmente, la résistance diminue.
+Le terme water_c² est positif (0.00168), ce qui indique que l’effet de l’eau n’est pas linéaire.
+Cela signifie qu’à très faibles ou très fortes doses, l’impact sur la résistance varie.
+Ce résultat est cohérent avec la notion de rapport eau/ciment, souvent citée dans la littérature, où trop ou pas assez d’eau nuit à la performance du béton.
 
-Le super_plast (superplastifiant) a un effet positif et significatif (0.443), ce qui montre qu’il améliore la résistance du béton, surtout à court terme. L’interaction super_plast * water_c (0.01795) est aussi significative, ce qui veut dire que l’effet du superplastifiant dépend de la quantité d’eau. Cela rejoint les travaux montrant que le superplastifiant agit sur la fluidité, mais que son effet combiné avec l’eau est déterminant.
+Le super_plast (superplastifiant) a un effet positif et significatif (0.443), ce qui montre qu’il améliore la résistance du béton, surtout à court terme.
+L’interaction super_plast \* water_c (0.01795) est aussi significative, ce qui veut dire que l’effet du superplastifiant dépend de la quantité d’eau.
+Cela rejoint les travaux montrant que le superplastifiant agit sur la fluidité, mais que son effet combiné avec l’eau est déterminant.
 
 En résumé, le modèle final inclut six variables ayant un effet direct sur la résistance à la compression : age, cement, water (centrée), super_plast, blast_furnace et fly_ash.
-Il comprend également plusieurs interactions : age * cement, age * blast_furnace, age * fly_ash, water_c * super_plast, ainsi qu’un terme quadratique water_c² pour tenir compte de la non-linéarité de l’effet de l’eau.
+Il comprend également plusieurs interactions : age \* cement, age \* blast_furnace, age \* fly_ash, water_c \* super_plast, ainsi qu’un terme quadratique water_c² pour tenir compte de la non-linéarité de l’effet de l’eau.
 Tous les effets retenus sont cohérents avec la littérature et les résultats de l’analyse exploratoire.
 
-Sur le plan de la performance, la validation croisée à 10 groupes donne une erreur moyenne de 109.48 pour le modèle basé uniquement sur les critères AIC et BIC. Avec le modèle final, qui inclut des interactions et un effet quadratique, cette erreur descend à 64.56.
+Sur le plan de la performance, la validation croisée à 10 groupes donne une erreur moyenne de 109.48 pour le modèle basé uniquement sur les critères AIC et BIC.
+Avec le modèle final, qui inclut des interactions et un effet quadratique, cette erreur descend à 64.56.
 Par ailleurs, le R² ajusté du modèle final est de 0.7768, ce qui signifie que le modèle explique environ 78 % de la variabilité observée dans la résistance à la compression.
-
 
 # Conclusion
 
-Ce travail avait pour objectif d’identifier les facteurs qui influencent la résistance du béton à la compression, à partir d’une base de données expérimentales. Pour cela, nous avons combiné des critères statistiques (AIC/BIC), les résultats de l’analyse descriptive, ainsi que des éléments issus de la littérature.
+Ce travail avait pour objectif d’identifier les facteurs qui influencent la résistance du béton à la compression, à partir d’une base de données expérimentales.
+Pour cela, nous avons combiné des critères statistiques (AIC/BIC), les résultats de l’analyse descriptive, ainsi que des éléments issus de la littérature.
 
-Le modèle final comprend six variables principales, plusieurs interactions et un effet quadratique de l’eau. Il permet d’expliquer environ 78 % de la variabilité de la résistance (R² ajusté = 0.7768), avec une erreur moyenne de 64.56 en validation croisée à 10 groupes.
+Le modèle final comprend six variables principales, plusieurs interactions et un effet quadratique de l’eau.
+Il permet d’expliquer environ 78 % de la variabilité de la résistance (R² ajusté = 0.7768), avec une erreur moyenne de 64.56 en validation croisée à 10 groupes.
 
-Les effets estimés sont globalement en accord avec les connaissances du domaine. Ils mettent en évidence le rôle important du ciment, de l’eau, du superplastifiant, du laitier et des cendres volantes, ainsi que des interactions liées à l’évolution dans le temps et à l’effet non linéaire de l’eau. Malgré certaines limites sur les résidus (autocorrélation, hétéroscédasticité, et normalité imparfaite), le modèle offre une base solide pour analyser et interpréter la résistance du béton à la compression.
-
-
+Les effets estimés sont globalement en accord avec les connaissances du domaine.
+Ils mettent en évidence le rôle important du ciment, de l’eau, du superplastifiant, du laitier et des cendres volantes, ainsi que des interactions liées à l’évolution dans le temps et à l’effet non linéaire de l’eau.
+Malgré certaines limites sur les résidus (autocorrélation, hétéroscédasticité, et normalité imparfaite), le modèle offre une base solide pour analyser et interpréter la résistance du béton à la compression.
 
 # Annexe
-
 
 ```{r base, echo = FALSE, message=FALSE, warning=F}
 library(readxl)
@@ -186,7 +210,6 @@ names(bdd) <- c('cement',
 verif <- str(bdd)
 ```
 
-
 ## Analyse univariée
 
 ### Cement
@@ -204,8 +227,7 @@ L'histogramme montre une distribution étalée avec plusieurs pics, indiquant un
 Les valeurs les plus courantes se situent entre 100 et 400 kg/m³.
 Cette répartition suggère que différentes formulations de béton nécessitent des proportions de ciment variées, influençant potentiellement la résistance finale du béton.
 
-
-### Blast Furnace Slag 
+### Blast Furnace Slag
 
 ```{r , echo = FALSE, message=FALSE, warning=F}
 # Histogramme pour Blast Furnace Slag
@@ -269,7 +291,7 @@ print(p5)
 La plupart des valeurs sont proches de zéro, ce qui signifie que le superplasticizer est peu utilisé dans de nombreux échantillons.
 Cependant, certaines observations indiquent une utilisation plus importante, ce qui peut être lié à des mélanges nécessitant une meilleure fluidité tout en réduisant le rapport water/cement pour maximiser la résistance finale.
 
-###  Coarse Aggregate
+### Coarse Aggregate
 
 ```{r, echo = FALSE, message=FALSE, warning=F}
 p6 <- ggplot(bdd, aes(x = coarse)) +
@@ -298,7 +320,7 @@ print(p7)
 La distribution est également centrée autour de 750-800 kg/m³, suggérant une utilisation homogène du fine aggregate dans les différents mélanges de béton.
 Une quantité bien maîtrisée de fine aggregate améliore la compacité du béton et influe sur sa capacité de mise en œuvre et son imperméabilité.
 
-###  Age
+### Age
 
 ```{r, echo = FALSE, message=FALSE, warning=F}
 # Histogramme pour Age
@@ -332,10 +354,7 @@ La concrete compressive strength suit une distribution proche d’une loi normal
 Cela indique une variabilité contrôlée de la résistance du béton.
 La concrete compressive strength étant un paramètre clé, cette distribution montre que la plupart des mélanges atteignent une performance attendue, bien qu’il existe des échantillons avec des valeurs plus élevées ou plus faibles en fonction des formulations utilisées.
 
-
-
-
-###   Fig 10 : Détection des valeurs aberrantes (Boxplots)  
+### Fig 10 : Détection des valeurs aberrantes (Boxplots)
 
 ```{r boxplots_outliers, echo = FALSE, message=FALSE, warning=FALSE, fig.width=8, fig.height=6}
 par(mfrow=c(3,3))
@@ -351,11 +370,9 @@ boxplot(bdd$age, main="Age", col="brown")
 boxplot(bdd$y_concrete_compresive, main="Concrete Strength", col="darkgreen")
 ```
 
-
 ## Analyse bivariee
 
-
-### Matrice de correlation
+### Matrice de correlation {#matrice-de-correlation}
 
 ```{r corr_y, echo = FALSE, message=FALSE, warning=F, fig.align='center',,fig.width=4, fig.height=3}
 par(cex=0.3)
@@ -420,15 +437,12 @@ Pour ce faire, il semble juste d'examiner les différents ajouts d'additif en fo
 Le graphique ci-dessous illustre cette relation, et nous pouvons aisément supposer qu'il existe une corrélation entre ces deux variables.
 En effet, dans l'ensemble, on remarque une diminution de l'ajout d'additif lorsque la quantité d'eau augmente.
 
-
 Pour avoir une certitude, nous effectuons alors un test de corrélation de Kendall, qui nous indique, premièrement, qu'il existe un lien significatif entre ces deux variables et, deuxièmement, que le coefficient de corrélation $\tau$ étant de **-0.53** (annexe), la négativité de la liaison est prouvée.
 
 En clair, plus la quantité d'eau utilisée pour la fabrication du béton est importante, moins d'additif chimique a été ajouté lors de cette fabrication.
 Ce lien fort nous aidera dans la suite de notre étude.
 
-
-### L'age, une variable importante. 
-
+### L'age, une variable importante.
 
 ```{r, echo = FALSE, fig.width=3, fig.height=2, fig.align='center'}
 par(cex = 0.5)
@@ -446,8 +460,8 @@ Notre hypothèse serait alors de dire que l'âge est négativement lié à la r�
 Dans un premier temps, l'observation de la distribution du temps par rapport à la compression nous aiderait à confirmer ou infirmer l'hypothèse de cette partie.
 Voyons le graphique ci-dessous.
 
-
-Cette première visualisation ne nous permet pas de déterminer s'il existe réellement un lien entre ces deux variables. Une exagération pourrait peut-être nous amener à supposer l’existence d’une relation quadratique entre elles, mais cette hypothèse ne peut être vérifiée dans cette partie.
+Cette première visualisation ne nous permet pas de déterminer s'il existe réellement un lien entre ces deux variables.
+Une exagération pourrait peut-être nous amener à supposer l’existence d’une relation quadratique entre elles, mais cette hypothèse ne peut être vérifiée dans cette partie.
 
 En conséquence, il est nécessaire de réaliser un test de corrélation.
 
@@ -459,8 +473,7 @@ Les valeurs croissent significativement ensemble, bien que certaines exceptions 
 test <- cor.test(bdd$age, bdd$y_concrete_compresive, method = "kendall")
 ```
 
-
-### La resistance à la compression du béton peut-elle s'expliquer grâce au laitier de haut fournaux ? 
+### La resistance à la compression du béton peut-elle s'expliquer grâce au laitier de haut fournaux ?
 
 ```{r, echo = FALSE, fig.align='center',fig.width=3, fig.height=2, fig.align='center'}
 
@@ -477,9 +490,11 @@ plot(data_nul$blast_furnace, data_nul$y_concrete_compresive,
 
 On examine ici la relation entre le laitier de haut fourneau et la résistance à la compression du béton :
 
-Ce graphique ne suggère aucun lien de corrélation entre la quantité de laitier de haut fourneau et la résistance à la compression du béton, mis à part une légère baisse de la résistance du béton lorsque la quantité de laitier de haut fourneau augmente. Afin de détecter une potentielle relation de dépendance, il pourrait être judicieux d'effectuer un test de corrélation de Spearman.
+Ce graphique ne suggère aucun lien de corrélation entre la quantité de laitier de haut fourneau et la résistance à la compression du béton, mis à part une légère baisse de la résistance du béton lorsque la quantité de laitier de haut fourneau augmente.
+Afin de détecter une potentielle relation de dépendance, il pourrait être judicieux d'effectuer un test de corrélation de Spearman.
 
-En effet, ce test nous fournit une p-value inférieure à 0.05 et un coefficient $\rho$ de 0.16. Ces valeurs indiquent qu'il existe bien un lien significatif positif entre ces deux variables, mais cette corrélation reste faible compte tenu de la proximité de $\rho$ avec zéro.
+En effet, ce test nous fournit une p-value inférieure à 0.05 et un coefficient $\rho$ de 0.16.
+Ces valeurs indiquent qu'il existe bien un lien significatif positif entre ces deux variables, mais cette corrélation reste faible compte tenu de la proximité de $\rho$ avec zéro.
 
 ```{r, echo = F, warning=F}
 test <- cor.test(bdd$blast_furnace, bdd$y_concrete_compresive, method = "spearman")
@@ -502,9 +517,11 @@ plot(data_nul$fly_ash, data_nul$y_concrete_compresive,
 
 Pour tenter de répondre à cette question, on peut d'abord examiner la distribution de la quantité de cendres volantes en fonction de la résistance à la compression du béton.
 
-La représentation de la distribution de notre variable à expliquer par rapport à la variable explicative suggère une légère corrélation linéaire négative. On pourrait alors en déduire que plus la quantité de cendres volantes augmente, moins le béton résiste à la compression.
+La représentation de la distribution de notre variable à expliquer par rapport à la variable explicative suggère une légère corrélation linéaire négative.
+On pourrait alors en déduire que plus la quantité de cendres volantes augmente, moins le béton résiste à la compression.
 
-Pour s'assurer de la justesse de cette analyse, nous réalisons un test de corrélation de Spearman, qui met en évidence un lien significatif entre ces deux variables. Comme indiqué dans notre interprétation, ce lien est négatif, avec un coefficient $\rho$ de -0.19, indiquant ainsi une corrélation faible mais non négligeable.
+Pour s'assurer de la justesse de cette analyse, nous réalisons un test de corrélation de Spearman, qui met en évidence un lien significatif entre ces deux variables.
+Comme indiqué dans notre interprétation, ce lien est négatif, avec un coefficient $\rho$ de -0.19, indiquant ainsi une corrélation faible mais non négligeable.
 
 ```{r, echo  = F, warning= F}
 data_nul <- bdd %>% 
@@ -513,9 +530,7 @@ data_nul <- bdd %>%
 test <- cor.test(data_nul$fly_ash, data_nul$y_concrete_compresive, method = "spearman")
 ```
 
-
-### L'eau, un facteur de résistance ? 
-
+### L'eau, un facteur de résistance ?
 
 ```{r, echo = FALSE, fig.align='center',fig.width=3, fig.height=2}
 par(cex=0.5)
@@ -527,19 +542,22 @@ plot(bdd$water, bdd$y_concrete_compresive,
      pch = 16, col = "black")
 ```
 
-Dans l'imaginaire collectif, il est tout à fait logique de penser que si l'on ajoute de l'eau lors de la création du béton, celui-ci sera moins résistant que si l'on ne le fait pas. Cependant, il est indispensable d'incorporer une certaine quantité d'eau. L'objectif est donc de trouver un juste milieu dans cette quantité. Examinons d'abord la distribution de la résistance des bétons par rapport à leur résistance à la compression :
+Dans l'imaginaire collectif, il est tout à fait logique de penser que si l'on ajoute de l'eau lors de la création du béton, celui-ci sera moins résistant que si l'on ne le fait pas.
+Cependant, il est indispensable d'incorporer une certaine quantité d'eau.
+L'objectif est donc de trouver un juste milieu dans cette quantité.
+Examinons d'abord la distribution de la résistance des bétons par rapport à leur résistance à la compression :
 
-Comme dans la partie précédente, le graphique est relativement désordonné, mais on peut tout de même y relever une légère dépendance négative, comme mentionné dans l'introduction de l'étude de cette dépendance. Pour être sûr de nos analyses, il serait nécessaire d'effectuer un test de corrélation de Spearman.
+Comme dans la partie précédente, le graphique est relativement désordonné, mais on peut tout de même y relever une légère dépendance négative, comme mentionné dans l'introduction de l'étude de cette dépendance.
+Pour être sûr de nos analyses, il serait nécessaire d'effectuer un test de corrélation de Spearman.
 
 Le résultat de ce test indique qu'il existe bien une corrélation avec un coefficient de corrélation de -0.31, ce qui montre un lien négatif non négligeable entre ces deux variables.
 
-En conclusion, moins il y a d'eau dans la création du béton, plus celui-ci sera résistant. Cependant, les points situés à l'extrémité gauche du graphique suggèrent qu'un minimum d'eau est tout de même nécessaire pour que le béton atteigne une résistance suffisante.
-
+En conclusion, moins il y a d'eau dans la création du béton, plus celui-ci sera résistant.
+Cependant, les points situés à l'extrémité gauche du graphique suggèrent qu'un minimum d'eau est tout de même nécessaire pour que le béton atteigne une résistance suffisante.
 
 ```{r, echo = F, warning= F}
 test <- cor.test(bdd$water, bdd$y_concrete_compresive, method = "spearman")
 ```
-
 
 ### Superplasticité et Résistance
 
@@ -557,18 +575,22 @@ plot(data_nul$super_plast, data_nul$y_concrete_compresive,
      pch = 16, col = "black")
 ```
 
-Le superplastifiant, utilisé dans les mélanges de béton, joue un rôle essentiel en améliorant la fluidité du béton sans ajout d'eau supplémentaire. Ce composant chimique permet d’augmenter la densité du béton, contribuant ainsi à une meilleure résistance à la compression.
+Le superplastifiant, utilisé dans les mélanges de béton, joue un rôle essentiel en améliorant la fluidité du béton sans ajout d'eau supplémentaire.
+Ce composant chimique permet d’augmenter la densité du béton, contribuant ainsi à une meilleure résistance à la compression.
 
-Visuellement, le graphique ne permet pas de tirer de conclusions claires sur la relation entre la quantité de superplastifiant et la résistance à la compression du béton. Bien que la tendance semble indiquer une augmentation initiale de la résistance avec l'ajout de superplastifiant, la distribution des points reste dispersée. De plus, la présence de nombreux points proches du début de la courbe rend difficile l'identification d'une tendance nette.
+Visuellement, le graphique ne permet pas de tirer de conclusions claires sur la relation entre la quantité de superplastifiant et la résistance à la compression du béton.
+Bien que la tendance semble indiquer une augmentation initiale de la résistance avec l'ajout de superplastifiant, la distribution des points reste dispersée.
+De plus, la présence de nombreux points proches du début de la courbe rend difficile l'identification d'une tendance nette.
 
 ```{r, echo = F, eval = F}
 t <- cor.test(bdd$super_plast, bdd$y_concrete_compresive, method = "kendall")
 ```
 
-Le test de Kendall révèle une corrélation positive modérée (tau = 0.249) entre la quantité de superplastifiant et la résistance à la compression du béton. Cette corrélation est significative, comme en témoigne la p-value extrêmement faible, bien inférieure à 0.05. Cela suggère que, de manière générale, une augmentation de la quantité de superplastifiant dans le mélange de béton pourrait être associée à une amélioration de sa résistance à la compression.
+Le test de Kendall révèle une corrélation positive modérée (tau = 0.249) entre la quantité de superplastifiant et la résistance à la compression du béton.
+Cette corrélation est significative, comme en témoigne la p-value extrêmement faible, bien inférieure à 0.05.
+Cela suggère que, de manière générale, une augmentation de la quantité de superplastifiant dans le mélange de béton pourrait être associée à une amélioration de sa résistance à la compression.
 
-
-###  Granulats grossiers et résistance à la compression 
+### Granulats grossiers et résistance à la compression
 
 ```{r, echo = FALSE, fig.align='center',fig.width=3, fig.height=2}
 par(cex=0.5)
@@ -581,17 +603,19 @@ plot(bdd$coarse, bdd$y_concrete_compresive,
 
 Les granulats grossiers, qui comprennent des particules de grande taille comme des graviers ou des pierres concassées, contribuent à la résistance à la compression du béton en réduisant les vides dans le mélange, augmentant ainsi sa compacité.
 
-Le graphique représente la relation entre les granulats grossiers et la résistance à la compression du béton. La répartition des données semble dispersée. On peut néanmoins observer un lien quadratique entre ces deux variables, mais il est difficile d’en tirer une conclusion plus approfondie.
-
+Le graphique représente la relation entre les granulats grossiers et la résistance à la compression du béton.
+La répartition des données semble dispersée.
+On peut néanmoins observer un lien quadratique entre ces deux variables, mais il est difficile d’en tirer une conclusion plus approfondie.
 
 ```{r, echo = F, eval = F}
 tes <- cor.test(bdd$coarse, bdd$y_concrete_compresive, method = "kendall")
 ```
 
-Le test de corrélation de Kendall a donné un coefficient tau de -0.124. Bien que la p-value soit très faible (3.318e-09), ce faible tau indique une relation négative mais modérée. Cela signifie qu'il existe bien une certaine corrélation entre ces deux variables.
+Le test de corrélation de Kendall a donné un coefficient tau de -0.124.
+Bien que la p-value soit très faible (3.318e-09), ce faible tau indique une relation négative mais modérée.
+Cela signifie qu'il existe bien une certaine corrélation entre ces deux variables.
 
 ### Fig 20 : Relation entre granulats fins et la resistance à la compression
-
 
 ```{r, echo = FALSE, fig.align='center',fig.width=3, fig.height=2}
 par(cex=0.5)
@@ -623,22 +647,27 @@ cor.test(bdd$age, bdd$y_concrete_compresive, method = "kendall")
 #test de Kendall car n'ont pas de distribution pseudo- normale
 ```
 
-## Ingénierie des données  
+## Ingénierie des données
 
-La base de données contient **1030 observations et 9 variables numériques** initialement. Dans cette partie, nous préparons les données pour garantir leur qualité et leur pertinence. Cette étape comprend deux étapes principales :  
+La base de données contient **1030 observations et 9 variables numériques** initialement.
+Dans cette partie, nous préparons les données pour garantir leur qualité et leur pertinence.
+Cette étape comprend deux étapes principales :
 
-- **Détection et traitement des valeurs aberrantes** à l’aide de boxplots.  
-- **Analyse des corrélations** pour éviter la redondance des variables.  
+-   **Détection et traitement des valeurs aberrantes** à l’aide de boxplots.\
+-   **Analyse des corrélations** pour éviter la redondance des variables.
 
-### Détection des valeurs aberrantes  
+### Détection des valeurs aberrantes
 
-Les valeurs aberrantes peuvent fausser l’analyse et influencer la modélisation. Les **boxplots** (voir [Analyse univariée](#détection-des-valeurs-aberrantes-boxplots)) permettent d’identifier des observations extrêmes.
+Les valeurs aberrantes peuvent fausser l’analyse et influencer la modélisation.
+Les **boxplots** (voir [Analyse univariée](#détection-des-valeurs-aberrantes-boxplots)) permettent d’identifier des observations extrêmes.
 
 Certaines variables comme **Cement, Fly Ash** et **Coarse Aggregate** ont une distribution homogène et sont conservées sans modification.
 
-La variable **Water** présente quelques valeurs extrêmes. Plutôt que de les exclure, nous analysons leur impact.
+La variable **Water** présente quelques valeurs extrêmes.
+Plutôt que de les exclure, nous analysons leur impact.
 
-La variable **Superplasticizer** contient des valeurs très éloignées du reste des observations. Pour éviter toute influence excessive, ces valeurs extrêmes sont exclues en utilisant la règle des 1.5*IQR :  
+La variable **Superplasticizer** contient des valeurs très éloignées du reste des observations.
+Pour éviter toute influence excessive, ces valeurs extrêmes sont exclues en utilisant la règle des 1.5\*IQR :
 
 ```{r}
 # Calcul des seuils avec la règle des 1.5*IQR pour Superplasticizer
@@ -652,10 +681,11 @@ seuil_sup_sp <- Q3_sp + 1.5 * IQR_sp
 bdd_ing <- bdd %>% filter(super_plast <= seuil_sup_sp)
 ```
 
-Concernant **Blast Furnace Slag**, quelques valeurs sont élevées mais restent plausibles. Elles sont conservées sans modification.
+Concernant **Blast Furnace Slag**, quelques valeurs sont élevées mais restent plausibles.
+Elles sont conservées sans modification.
 
-La variable **Age** présente des valeurs extrêmes qu’il faut filtrer. En utilisant la règle des 1.5*IQR, nous identifions les observations anormalement élevées et les supprimons pour assurer une meilleure cohérence des données :
-
+La variable **Age** présente des valeurs extrêmes qu’il faut filtrer.
+En utilisant la règle des 1.5\*IQR, nous identifions les observations anormalement élevées et les supprimons pour assurer une meilleure cohérence des données :
 
 ```{r}
 # Calcul des seuils avec la règle des 1.5*IQR pour Age
@@ -670,34 +700,32 @@ bdd_ing <- bdd_ing %>% filter(age <= seuil_sup_age)
 bdd_final <- bdd_ing
 ```
 
-### Analyse des corrélations  
+### Analyse des corrélations
 
-L’objectif est d’identifier les variables fortement corrélées entre elles pour éviter la **multicolinéarité** dans le modèle.  
+L’objectif est d’identifier les variables fortement corrélées entre elles pour éviter la **multicolinéarité** dans le modèle.
 
-La **matrice de corrélation** (voir [Analyse bivariée](#matrice-de-correlation)) permet d’observer les liens entre les différentes variables.  
+La **matrice de corrélation** (voir [Analyse bivariée](#matrice-de-correlation)) permet d’observer les liens entre les différentes variables.
 
-La variable cible **y_concrete_compresive** présente des corrélations notables avec certaines variables explicatives :
-- **cement (0.50)** : Forte corrélation positive, suggérant une relation directe entre la quantité de ciment et la résistance à la compression.  
-- **cater (-0.29)** : Corrélation négative, ce qui est cohérent avec l’hypothèse qu’un excès d’eau diminue la résistance du béton.  
-- **super_plast (0.37)** : Corrélation indiquant que cet additif pourrait améliorer la résistance du béton.  
-- **age (0.33)** : Relation positive, confirmant que la résistance augmente avec le temps. 
+La variable cible **y_concrete_compresive** présente des corrélations notables avec certaines variables explicatives : - **cement (0.50)** : Forte corrélation positive, suggérant une relation directe entre la quantité de ciment et la résistance à la compression.\
+- **cater (-0.29)** : Corrélation négative, ce qui est cohérent avec l’hypothèse qu’un excès d’eau diminue la résistance du béton.\
+- **super_plast (0.37)** : Corrélation indiquant que cet additif pourrait améliorer la résistance du béton.\
+- **age (0.33)** : Relation positive, confirmant que la résistance augmente avec le temps.
 
-Certaines variables explicatives montrent également des **corrélations importantes entre elles**, ce qui peut poser problème :
-- **water et super_plast (-0.65)** : Corrélation négative forte, ce qui est logique car le superplastifiant permet de réduire la quantité d’eau nécessaire.  
-- **blast_furnace et fly_ash (-0.32)** : Corrélation négative modérée, indiquant que ces composants sont parfois utilisés en substitution l’un de l’autre.  
+Certaines variables explicatives montrent également des **corrélations importantes entre elles**, ce qui peut poser problème : - **water et super_plast (-0.65)** : Corrélation négative forte, ce qui est logique car le superplastifiant permet de réduire la quantité d’eau nécessaire.\
+- **blast_furnace et fly_ash (-0.32)** : Corrélation négative modérée, indiquant que ces composants sont parfois utilisés en substitution l’un de l’autre.
 
-Nous devons **évaluer l'impact de ces relations dans le modèle**. Si deux variables sont trop fortement corrélées, l’une d’elles pourrait être supprimée pour éviter des problèmes de multicolinéarité.  
+Nous devons **évaluer l'impact de ces relations dans le modèle**.
+Si deux variables sont trop fortement corrélées, l’une d’elles pourrait être supprimée pour éviter des problèmes de multicolinéarité.
 
-Ces observations pourront nous aider lors de la sélection des variables dans la prochaine étape.  
+Ces observations pourront nous aider lors de la sélection des variables dans la prochaine étape.
 
-### Synthèse de l’Ingénierie des Données  
+### Synthèse de l’Ingénierie des Données
 
 Après le traitement des valeurs aberrantes et l’analyse des corrélations, la base de données passe de **1030 à 961 observations**.
 
-Les valeurs extrêmes des variables **Age** et **Superplasticizer** ont été supprimées en appliquant la règle des 1.5*IQR, garantissant une meilleure cohérence des données.  
+Les valeurs extrêmes des variables **Age** et **Superplasticizer** ont été supprimées en appliquant la règle des 1.5\*IQR, garantissant une meilleure cohérence des données.
 
 L’analyse des corrélations a révélé des relations notables entre plusieurs variables, notamment une forte corrélation entre **Water et Superplasticizer (-0.65)** et un lien important entre **Cement et la résistance à la compression (0.50)**.
-
 
 ## Analyse multivariée
 
@@ -775,9 +803,8 @@ Le premier axe distingue **les formulations riches en eau (`water`)** de celles 
 Le deuxième axe distingue **les formulations riches en ciment (`cement`) et associées à une plus grande résistance (`y_concrete_compresive`)** des formulations utilisant **une proportion plus élevée des cendres volantes ('fly_ash') et les granulats fins (`fine_aggr`)**.
 
 -   `y_concrete_compresive` (24.70 % de contribution, cos² = 0.45) est la variable la plus influente sur Dim 2. Cela signifie que la résistance à la compression est fortement expliquée par cette dimension.
--   `cement` (21.78 % de contribution, cos² = 0.40) est bien représentée sur Dim 2, indiquant que la quantité de ciment influence fortement la résistance mécanique.
--fly_ash (20.39% de contribution et cos² = 0.38) et fin_aggr (13.01% de contribution et  cos² = 0,24) contribuent plus sur cet axe que sur le premier et elles sont très bien representées sur cet axe contrairement au premier axe, suggérant que ces composants influencent la résistence du béton de la meme façon puisque les fleches de ces deux variables sont confondues.
--   `coarse` (5.05 % de contribution, cos² = 0.10) et blast_furnace (10.61% de contribution et un cos² = 0.10) ne sont pas bien projetées  sur cet axe et contribue faiblement à al construction de cette dimension. Elles pourraient etre expliquées par le troisième axe. 
+-   `cement` (21.78 % de contribution, cos² = 0.40) est bien représentée sur Dim 2, indiquant que la quantité de ciment influence fortement la résistance mécanique. -fly_ash (20.39% de contribution et cos² = 0.38) et fin_aggr (13.01% de contribution et cos² = 0,24) contribuent plus sur cet axe que sur le premier et elles sont très bien representées sur cet axe contrairement au premier axe, suggérant que ces composants influencent la résistence du béton de la meme façon puisque les fleches de ces deux variables sont confondues.
+-   `coarse` (5.05 % de contribution, cos² = 0.10) et blast_furnace (10.61% de contribution et un cos² = 0.10) ne sont pas bien projetées sur cet axe et contribue faiblement à al construction de cette dimension. Elles pourraient etre expliquées par le troisième axe.
 
 ### Contribution des variables
 
@@ -813,19 +840,20 @@ plot.PCA(
   )
 ```
 
-Dim(1-3) : 40.5%  % de la Variance Totale 
+Dim(1-3) : 40.5% % de la Variance Totale
 
-Le troisième axe distingue **les formulations riches en laitier du haut fourneau (`blast_frunace`) et associées à une plus grande résistance (`y_concrete_compresive`)** des formulations utilisant **une proportion plus élevée des granulats grossiers (`Coarse`) et du ciment (`Cement`)**. ces deux axes representent 40.5% de la varaince totale.
+Le troisième axe distingue **les formulations riches en laitier du haut fourneau (`blast_frunace`) et associées à une plus grande résistance (`y_concrete_compresive`)** des formulations utilisant **une proportion plus élevée des granulats grossiers (`Coarse`) et du ciment (`Cement`)**.
+ces deux axes representent 40.5% de la varaince totale.
 
+\-`blast_frunace` (38.12% de contribution et cos² = 0.53) constitue la variable la plus influente et impacte positivement la resistance à la compression du beton.
+une hausse du laitier haut fourneau renforce la resistance.
 
--`blast_frunace` (38.12% de contribution et cos² = 0.53) constitue la variable la plus influente et impacte positivement la resistance à la compression du beton. une hausse du laitier haut fourneau renforce la resistance.
+\-`Coarse` (avec 32.5% de contribution et cos² = 0.45) represente la deuxieme variable la plus importante et contribue en grande partie à la construction de cet axe.
+elle est projetée dans la direction opposée à `blast_frunace` et `y_concrete_compresive`, suggérant que les formulations contenant une proportion élevée de granulats grossiers sont associées à une résistance plus faible.
 
--`Coarse` (avec 32.5% de contribution et cos² = 0.45) represente la deuxieme variable la plus importante et contribue en grande partie à la construction de cet axe. elle est projetée dans la direction opposée à `blast_frunace` et `y_concrete_compresive`, suggérant que les formulations contenant une proportion élevée de granulats grossiers sont associées à une résistance plus faible.
+-   Enfin, nous avons la variable `Cement` qui est egalement bien representée (cos² = 0.27) et contribue à la hauteur de 19.46% à la construction de cet axe.
 
-- Enfin, nous avons la variable `Cement` qui est egalement bien representée (cos² = 0.27) et contribue à la hauteur de 19.46% à la construction de cet axe.
-
-
-### Interpretation PCA sur  la dimension 2-3
+### Interpretation PCA sur la dimension 2-3
 
 ```{r, fig.align='center'}
 # Représentation des variables sur le plan factoriel (axes 1 et 3)
@@ -840,18 +868,21 @@ plot.PCA(
   addgrid.col = "#DDB688"     # Couleur de la grille
 )
 ```
+
 Dim(2-3) : 36.14 % de la Variance Totale (Voir annexe : Partie 22)
 
-Le troisième axe distingue **les formulations riches en laitier du haut fourneau (`blast_frunace`) et associées à une plus grande résistance (`y_concrete_compresive`)** des formulations utilisant **une proportion plus élevée des granulats grossiers (`Coarse`) et du ciment (`Cement`)**. ces deux axes representent 40.5% de la varaince totale.
+Le troisième axe distingue **les formulations riches en laitier du haut fourneau (`blast_frunace`) et associées à une plus grande résistance (`y_concrete_compresive`)** des formulations utilisant **une proportion plus élevée des granulats grossiers (`Coarse`) et du ciment (`Cement`)**.
+ces deux axes representent 40.5% de la varaince totale.
 
-nous remarquons la meme conclusion que l'analyse des axes 1-3. Retenons que la variable age (`age`) n'est pas bien representée sur les trois premiers axes mais pon remmarque qu'elle est très bien representée sur le quatrième axe avec 40.72% de contribution et 0.46 comme qualité de representation. compte tenu de la mauvaise representation de la variable cible sur cet axe, nous pouvons conclure que l'age n'influence pas de manière significative la resistance à la compression du beton.
+nous remarquons la meme conclusion que l'analyse des axes 1-3.
+Retenons que la variable age (`age`) n'est pas bien representée sur les trois premiers axes mais pon remmarque qu'elle est très bien representée sur le quatrième axe avec 40.72% de contribution et 0.46 comme qualité de representation.
+compte tenu de la mauvaise representation de la variable cible sur cet axe, nous pouvons conclure que l'age n'influence pas de manière significative la resistance à la compression du beton.
 
 Cette ACP met en évidence trois dimensions principales dans la composition du béton :
 
 1.  **Axe 1 (Dim 1)** : Opposition entre l'eau et les superplastifiants.
 2.  **Axe 2 (Dim 2)** : Opposition entre ciment et cendres volantes, granulats fins.
 3.  **Axe 3 (Dim 3)** : Opposition entre laitier du haut fourneau et granulats grossiers, ciment
-
 
 ## Implications pour la Modélisation de la Résistance du Béton
 
@@ -861,19 +892,19 @@ Cette ACP met en évidence trois dimensions principales dans la composition du b
 -   `y_concrete_compresive` étant principalement projeté sur Dim 2, un modèle linéaire devrait inclure **`cement`, `blast_furnace`, `fly_ash`, `fine_aggr`** comme facteurs explicatifs car d'après nos analyses, ce sont les variables succeptibles d'influer sur la resistance à la compression.
 -   L’opposition entre `coarse` et `super_blast` sur Dim 2 suggère qu’un effet combiné de ces deux variables pourrait influencer la résistance mécanique.
 
-
 \newpage
 
 # Modélisation linéaire
 
-Dans cette section, nous nous concentrons sur l'application de la régression linéaire pour modéliser la relation entre la résistance à la compression du béton et ses différentes variables explicatives. Cette approche permet de comprendre l'impact de chaque variable exogène sur la variable cible, d'identifier les relations significatives ainsi que d'évaluer leur pertinence statistique et les hypothèses qui en découlent.
+Dans cette section, nous nous concentrons sur l'application de la régression linéaire pour modéliser la relation entre la résistance à la compression du béton et ses différentes variables explicatives.
+Cette approche permet de comprendre l'impact de chaque variable exogène sur la variable cible, d'identifier les relations significatives ainsi que d'évaluer leur pertinence statistique et les hypothèses qui en découlent.
 
 ## Résultats de la Régression
+
 ```{r , echo=FALSE}
 
 regression.lineaire <- lm(formula = y_concrete_compresive ~ ., data=bdd_ing)
 ```
-
 
 ```{r table_regression, echo=FALSE, message=FALSE, warning=FALSE}
 
@@ -906,32 +937,39 @@ kable(results, caption = "Tableau des résultats de la régression linéaire")
 
 Les résultats de la régression montrent que :
 
-- **Intercept** : La p-value est de **0.534**, ce qui est **supérieur à 0.05**. Nous retenons donc l'**hypothèse H0**, selon laquelle cette valeur n'est **pas significative**.
+-   **Intercept** : La p-value est de **0.534**, ce qui est **supérieur à 0.05**.
+    Nous retenons donc l'**hypothèse H0**, selon laquelle cette valeur n'est **pas significative**.
 
-- **Les variables qui sont significatives (p < 0.05)** : `cement`, `blast_furnace`,`fly_ash`,`water`, `super_plast` et `age`. 
+-   **Les variables qui sont significatives (p \< 0.05)** : `cement`, `blast_furnace`,`fly_ash`,`water`, `super_plast` et `age`.
 
 Nous acceptons l'**hypothèse H1**, qui indique que ces variables ont un **effet significatif** sur la résistance du béton.
 
-- **Variables non significatives au seuil de 5 %** : `coarse` et `fine_aggr`. Elles ne sont pas significatives, même au seuil de 10 %, et n'ont donc **aucun effet statistique** sur la résistance du béton.
+-   **Variables non significatives au seuil de 5 %** : `coarse` et `fine_aggr`. Elles ne sont pas significatives, même au seuil de 10 %, et n'ont donc **aucun effet statistique** sur la résistance du béton.
 
 Ces résultats suggèrent que certaines variables ont un impact plus marqué sur la **résistance à la compression du béton**, tandis que d'autres jouent un rôle moins déterminant.
 
-Au regard de ces variables significatives, nous avons constaté des effets divers sur la variable réponse. 
+Au regard de ces variables significatives, nous avons constaté des effets divers sur la variable réponse.
 
-Pour la variable **Cement** (ciment), on remarque un effet positif sur la variable réponse qui n'est rien d'autre que la résistance à la compression. La valeur de cette relation est de l'ordre de **0.110**, cela signifie que si le ciment augmente d'une unité alors la résistance à la compression augmente de **0.110 unité**.
+Pour la variable **Cement** (ciment), on remarque un effet positif sur la variable réponse qui n'est rien d'autre que la résistance à la compression.
+La valeur de cette relation est de l'ordre de **0.110**, cela signifie que si le ciment augmente d'une unité alors la résistance à la compression augmente de **0.110 unité**.
 
-Ensuite, pour la variable **blast_furnace** (laitier de haut fourneau), la relation est positive. Cela signifie qu'une hausse de la variable en question d'une unité entraîne une augmentation de **0.084 unité** de la variable cible.
+Ensuite, pour la variable **blast_furnace** (laitier de haut fourneau), la relation est positive.
+Cela signifie qu'une hausse de la variable en question d'une unité entraîne une augmentation de **0.084 unité** de la variable cible.
 
-Puis, on s'intéresse à la variable **fly_ash** (cendres volantes) qui est positivement corrélée avec la variable endogène (**0.057**). Cela pourrait être traduit comme étant une augmentation moins proportionnelle de la résistance comparée aux cendres volantes.
+Puis, on s'intéresse à la variable **fly_ash** (cendres volantes) qui est positivement corrélée avec la variable endogène (**0.057**).
+Cela pourrait être traduit comme étant une augmentation moins proportionnelle de la résistance comparée aux cendres volantes.
 
-Par la suite, nous remarquons une relation négative entre la variable **water** et la résistance à la compression. Cette relation est de l'ordre de **-0.175**, c'est-à-dire que l'augmentation de l'eau d'une unité entraîne une baisse de la résistance de **0.175 unité**. Cela rejoint notre conclusion de l'analyse multivariée.
+Par la suite, nous remarquons une relation négative entre la variable **water** et la résistance à la compression.
+Cette relation est de l'ordre de **-0.175**, c'est-à-dire que l'augmentation de l'eau d'une unité entraîne une baisse de la résistance de **0.175 unité**.
+Cela rejoint notre conclusion de l'analyse multivariée.
 
-Par ailleurs, la relation de notre variable cible avec la variable **super_plast** est de **0.321**, qui est la relation la plus importante dans notre modèle ! Cette relation est positive, ce qui signifie que l'**additif chimique est très important pour augmenter la résistance de notre béton**. Cela confirme nos propos suite à l'analyse multivariée.
+Par ailleurs, la relation de notre variable cible avec la variable **super_plast** est de **0.321**, qui est la relation la plus importante dans notre modèle !
+Cette relation est positive, ce qui signifie que l'**additif chimique est très important pour augmenter la résistance de notre béton**.
+Cela confirme nos propos suite à l'analyse multivariée.
 
 Enfin, on s'aperçoit que la variable **age** est positivement corrélée avec la variable réponse avec une valeur de **0.311**, ce qui confirme les résultats des revues qui stipulent que la résistance augmente avec le temps.
 
-
-##  Diagnostic initial du modèle sans interactions (avec toutes les variables)
+## Diagnostic initial du modèle sans interactions (avec toutes les variables)
 
 **Test de Durbin-Watson**
 
@@ -951,15 +989,12 @@ kable(resultats, caption = "Durbin-Watson Test Results")
 
 ```
 
-
 -   **Durbin-Watson statistic (DW)** : **1.235**\
 -   **p-value** : **\< 2.2e-16**\
 -   **Hypothèse alternative** : L'autocorrélation des erreurs est **différente de 0**.
 
-
-La p-value étant inférieure à 0.05, nous rejetons l'**hypothèse H0** et acceptons l'**hypothèse H1**,  
+La p-value étant inférieure à 0.05, nous rejetons l'**hypothèse H0** et acceptons l'**hypothèse H1**,\
 ce qui signifie que **les erreurs sont fortement corrélées**.
-
 
 ```{r, echo=FALSE}
 
@@ -968,8 +1003,6 @@ acf(regression.lineaire$residuals, main = "Autocorrélation des erreurs")
 
 On remarque que plusieurs barres sortent de l'intervalle de confiance, ce qui vient soutenir la conclusion\
 du test de Durbin-Watson selon laquelle les erreurs sont **autocorrélées**.
-
-
 
 **Test de Breusch-Pagan**
 
@@ -990,9 +1023,9 @@ kable(resultats_bp, caption = "Breusch-Pagan Test Results")
 -   **Degrés de liberté (df)** : **8**\
 -   **p-value** : **\< 2.2e-16**
 
-
-D'après les résultats du **test de Breusch-Pagan**, nous acceptons l'**hypothèse H1**,  
-ce qui signifie que **l'erreur est hétéroscédastique**. Cela indique qu'il existe une **dépendance**  
+D'après les résultats du **test de Breusch-Pagan**, nous acceptons l'**hypothèse H1**,\
+ce qui signifie que **l'erreur est hétéroscédastique**.
+Cela indique qu'il existe une **dépendance**\
 entre la variance des erreurs et les **variables explicatives**.
 
 **Test de Normalité de Shapiro-Wilk**
@@ -1013,12 +1046,9 @@ kable(resultats_sw, caption = "Shapiro-Wilk Normality Test Results")
 -   **Shapiro-Wilk statistic (W)** : **0.99324**\
 -   **p-value** : **0.0002368**
 
-
-D'après les résultats du **test de Shapiro-Wilk**, la p-value est **inférieure au seuil de 5 %**.  
-Nous rejetons donc l'**hypothèse nulle (H0)** de normalité des erreurs.  
+D'après les résultats du **test de Shapiro-Wilk**, la p-value est **inférieure au seuil de 5 %**.\
+Nous rejetons donc l'**hypothèse nulle (H0)** de normalité des erreurs.\
 Par conséquent, **les erreurs ne suivent pas une distribution normale**.
-
-
 
 ```{r, echo=FALSE}
 # Création du tibble avec les données fournies
@@ -1036,7 +1066,6 @@ kable(data_tibble, caption = "A tibble: 6 x 6")
 
 ```
 
-
 ```{r, echo=FALSE}
 
 
@@ -1048,7 +1077,6 @@ Le nuage de points montre une dispersion relativement homogène autour de zéro,
 Il n’y a pas de motif très marqué, mais la présence de cette courbe légèrement incurvée pourrait indiquer que certaines transformations ou interactions pourraient améliorer le modèle.
 
 Les observations 338, 340 et 361 présentent les résidus les plus élevés, mais ne semblent pas influentes ou aberrantes à ce stade.
-
 
 ```{r, echo=FALSE}
 plot(regression.lineaire,3)
@@ -1082,8 +1110,6 @@ c'est-à-dire des **valeurs extrêmes de la variable cible**.
 
 Dans notre cas, nous avons **deux outliers** et **plusieurs points leviers extrêmes**.
 
-
-
 ```{r, echo=FALSE}
 
 plot(regression.lineaire,4)
@@ -1095,9 +1121,10 @@ formée par les **pointillés rouges**, qui représente le seuil à partir duque
 
 Les **bétons 57, 225 et 611** sont les **plus influents**.
 
-## Selection du Meilleur modèle 
+## Selection du Meilleur modèle
 
-L'objectif de cette partie est de choisir le modèle de regression linéaire qui prédise/expliquer au mieux la variable dépendante, c'est à dire ici la résistance à la compression du béton. On peut alors regarder premièrement la selection du meilleur modèle en utilisant le critère BIC
+L'objectif de cette partie est de choisir le modèle de regression linéaire qui prédise/expliquer au mieux la variable dépendante, c'est à dire ici la résistance à la compression du béton.
+On peut alors regarder premièrement la selection du meilleur modèle en utilisant le critère BIC
 
 ```{r, echo= F,message=FALSE, warning=FALSE}
 library(glmulti)
@@ -1125,14 +1152,14 @@ best_modele_bic_2 <- summary(select_bic_2)$bestmodel
 best_model_bic
 best_modele_bic_2
 ```
-Selon le critére aic, le premier modèle qui a été selectionné par l'algorithme exhaustive est le suivant :   y_concrete_compresive ~ 1 + cement + blast_furnace + fly_ash + water + super_plast + age.
 
-selon la deuxième méthode qui est l'algorithme génétique, on a : 
-y_concrete_compresive ~ y_concrete_compresive ~ 1 + cement + blast_furnace + fly_ash +  water + super_plast + age"
-les deux methodes nous donnent le meme modèle.
+Selon le critére aic, le premier modèle qui a été selectionné par l'algorithme exhaustive est le suivant : y_concrete_compresive \~ 1 + cement + blast_furnace + fly_ash + water + super_plast + age.
+
+selon la deuxième méthode qui est l'algorithme génétique, on a : y_concrete_compresive \~ y_concrete_compresive \~ 1 + cement + blast_furnace + fly_ash + water + super_plast + age" les deux methodes nous donnent le meme modèle.
 
 On peut alors voir que les variables `coarse` et `fine_aggr` on étées retirées du modèle par manque de significativité et impact sur la valeur de l'erreur empirique.
-On peut se demander si l'utilisation d'un autre critère pour selectioner le meilleur modèle peut changer le modèle optimal obtenue précédemment. Essayons le critère AIC.
+On peut se demander si l'utilisation d'un autre critère pour selectioner le meilleur modèle peut changer le modèle optimal obtenue précédemment.
+Essayons le critère AIC.
 
 ```{r, echo  = F}
 
@@ -1169,14 +1196,12 @@ best_modele_aic_2 <- summary(select_aic_2)$bestmodel
 best_model_aic
 best_modele_aic_2
 ```
-La encore, le même modèle `cement + blast_furnace + ` `fly_ash + water + super_plast + age` ressort, ce qui était assez prévisible car ces deux critères sont très similaires.
 
-Selon le critére aic, le premier modèle qui a été selectionné par l'algorithme exhaustive est le suivant :  y_concrete_compresive~1+cement+blast_furnace+fly_ash+water+super_plast+age.
+La encore, le même modèle `cement + blast_furnace +` `fly_ash + water + super_plast + age` ressort, ce qui était assez prévisible car ces deux critères sont très similaires.
 
-selon la deuxième méthode qui est l'algorithme génétique, on a : 
-y_concrete_compresive ~ 1 + cement + blast_furnace + fly_ash +  water + super_plast + age"
-les deux methodes nous donnent le meme modèle.
+Selon le critére aic, le premier modèle qui a été selectionné par l'algorithme exhaustive est le suivant : y_concrete_compresive\~1+cement+blast_furnace+fly_ash+water+super_plast+age.
 
+selon la deuxième méthode qui est l'algorithme génétique, on a : y_concrete_compresive \~ 1 + cement + blast_furnace + fly_ash + water + super_plast + age" les deux methodes nous donnent le meme modèle.
 
 ```{r, echo  = F}
 
@@ -1206,16 +1231,20 @@ best_model_Fisher <- summary(modele_fisher)$bestmodel
 best_model_Fisher_2 <- summary(modele_fishe_2)$bestmodel
 
 ```
-A ce niveau, nous avons utilisé le critère Fisher. nous avons utilisé deux methodes à savoir l'algorithme bidirectionnel descendante puis l'algorithme bidirectionnel ascendante. avec la première méthode, on a : y_concrete_compresive ~ cement + blast_furnace + fly_ash + water + super_plast + age.
-La deuxième méthode quant à elle nous donne le modèle suivant : y_concrete_compresive ~ age + cement + super_plast + blast_furnace + water + fly_ash.
-Avec les deux méthodes, nous avons pratiquement les memes résultats. De plus, les deux autres critères à savoir bic et aic ont donné les memes résulats avec les deux algoritmes à savoir : l'exhaustif et génétique.
 
+A ce niveau, nous avons utilisé le critère Fisher.
+nous avons utilisé deux methodes à savoir l'algorithme bidirectionnel descendante puis l'algorithme bidirectionnel ascendante.
+avec la première méthode, on a : y_concrete_compresive \~ cement + blast_furnace + fly_ash + water + super_plast + age.
+La deuxième méthode quant à elle nous donne le modèle suivant : y_concrete_compresive \~ age + cement + super_plast + blast_furnace + water + fly_ash.
+Avec les deux méthodes, nous avons pratiquement les memes résultats.
+De plus, les deux autres critères à savoir bic et aic ont donné les memes résulats avec les deux algoritmes à savoir : l'exhaustif et génétique.
 
 **Erreur théorique**
 
 On va appliquer ici les méthode pour estimer l'erreur théorique d'un modèle : on compare les modèles générés par le critére bic, aic et Fisher.
 
 #### Méthode 1 : estimation de l'erreur par la méthode apprentissage/validation
+
 ```{r, echo = F}
 
 #reecriture des variables pour faciliter l'etude
@@ -1288,11 +1317,14 @@ Erreur_prevision_modele_optimal <- Err[M]
 print(paste("Erreur de prévision finale:", round(Erreur_prevision_modele_optimal, 4)))
 ```
 
-On voit ici que pour la méthode d'apprentissage validation, le modèle retenu avec les AIC/BIC/Fisher a une erreur théorique qui est inferieure à celle du modèle complet c'est-à-dire que ce modèle est plus performant que le modèle complet. modèle retunu avec les critères AIC/BIC/Fisher : "y_concrete_compresive ~ age + cement + super_plast + blast_furnace + water + fly_ash".
-En répétant la méthode plusieurs fois (dans ce cas 500 fois), on a eu une erreur théorique inferieure à celui des deux méthodes. Malgrè les inconvenients de cette méthode, en répetant la méthode plusieurs fois (la loi de grands nombres), l'erreur théorique tend vers l'erreur théorique optimale.
+On voit ici que pour la méthode d'apprentissage validation, le modèle retenu avec les AIC/BIC/Fisher a une erreur théorique qui est inferieure à celle du modèle complet c'est-à-dire que ce modèle est plus performant que le modèle complet.
+modèle retunu avec les critères AIC/BIC/Fisher : "y_concrete_compresive \~ age + cement + super_plast + blast_furnace + water + fly_ash".
+En répétant la méthode plusieurs fois (dans ce cas 500 fois), on a eu une erreur théorique inferieure à celui des deux méthodes.
+Malgrè les inconvenients de cette méthode, en répetant la méthode plusieurs fois (la loi de grands nombres), l'erreur théorique tend vers l'erreur théorique optimale.
 On regarde à présent la méthode de validation croisée K-fold.
 
-#### Méthode 2 : estimation de l'erreur par la K-fold CV 
+#### Méthode 2 : estimation de l'erreur par la K-fold CV
+
 ```{r, echo = F}
 
 set.seed(123)  # pour la reproductibilité
@@ -1334,53 +1366,45 @@ cat("Erreur estimée par validation croisée (", K, "-fold) :", mse_moyen_kfold,
 
 ```
 
-On trouve une erreur plus importante que celle de la méthode précédente. L'erreur théorique de cette méthode est de 109.43 contre  69.24 pour la méthode apprentissage/validation. L'estimation de l'erreur théorique de prévision pour la méthode apprentissage/validation dépend de la partition aléatoire, c'est moins précis car on n'utilise qu'une partie des données pour entrainer le modèle.
+On trouve une erreur plus importante que celle de la méthode précédente.
+L'erreur théorique de cette méthode est de 109.43 contre 69.24 pour la méthode apprentissage/validation.
+L'estimation de l'erreur théorique de prévision pour la méthode apprentissage/validation dépend de la partition aléatoire, c'est moins précis car on n'utilise qu'une partie des données pour entrainer le modèle.
 
+#### Sélection du meilleur modèle
 
-#### Sélection du meilleur modèle    
-  
-    
-  
-      
+Pour la sélection du modèle, on s’est appuyée sur trois approches complémentaires :
 
-Pour la sélection du modèle, on s’est appuyée sur trois approches complémentaires :  
+1.  les critères statistiques (AIC/BIC/Fisher),\
+2.  l’analyse descriptive (notamment l'ACP),\
+3.  la littérature sur les propriétés du béton.
 
-
-1. les critères statistiques (AIC/BIC/Fisher),  
-2. l’analyse descriptive (notamment l'ACP),  
-3. la littérature sur les propriétés du béton.
-
-**1. Sélection par AIC/BIC/Fisher**  
-Parmi les huit variables initiales, six ont été retenues : *age*, *cement*, *fly_ash*, *water*, *super_plast* et *blast_furnace*.  
+**1. Sélection par AIC/BIC/Fisher**\
+Parmi les huit variables initiales, six ont été retenues : *age*, *cement*, *fly_ash*, *water*, *super_plast* et *blast_furnace*.\
 Les variables *fine_aggr* et *coarse* ont été écartées selon les critères AIC/BIC.
 
-**2. Apport de l’ACP**  
-L’ACP a permis d’identifier des interactions pertinentes qu'on a testé :  
-- Opposition *water* / *super_plast* (Dim 1) → test de l’interaction *water \* super_plast*.  
-- Projection de *fly_ash* et *fine_aggr* sur Dim 2 → test de *cement \* fine_aggr* pour explorer leur effet combiné sur la compacité et la résistance (non retenue). 
-- Bonne projection de *age* (Dim 4) → ajout de l’interaction *age \* cement*.  
+**2. Apport de l’ACP**\
+L’ACP a permis d’identifier des interactions pertinentes qu'on a testé :\
+- Opposition *water* / *super_plast* (Dim 1) → test de l’interaction *water \* super_plast*.\
+- Projection de *fly_ash* et *fine_aggr* sur Dim 2 → test de *cement \* fine_aggr* pour explorer leur effet combiné sur la compacité et la résistance (non retenue).
+- Bonne projection de *age* (Dim 4) → ajout de l’interaction *age \* cement*.\
 - Opposition entre *coarse* et *super_plast* sur Dim 2 → interaction testée malgré l'exclusion initiale de *coarse* avec AIC, mais non retenue car non significative et perturbant l’ajustement du modèle.
 
-
-
-**3. Apport de la littérature**  
-Des interactions basées sur la littérature ont été intégrées :  
-- *age \* blast_furnace* : le laitier améliore la résistance surtout après plusieurs jours.  
-- *age \* fly_ash* : les cendres volantes renforcent le béton avec le temps.  
+**3. Apport de la littérature**\
+Des interactions basées sur la littérature ont été intégrées :\
+- *age \* blast_furnace* : le laitier améliore la résistance surtout après plusieurs jours.\
+- *age \* fly_ash* : les cendres volantes renforcent le béton avec le temps.\
 - *water²* : effet non linéaire du rapport eau/ciment.
 
-**Modèle final retenu**  
-Variables principales : *age*, *cement*, *blast_furnace*, *fly_ash*, *water* (centrée pour réduire la colinéarité avec *water²*), *super_plast*  
-Interactions retenues :  
-- *age \* cement*  
-- *age \* blast_furnace*  
-- *age \* fly_ash*  
-- *water_c \* super_plast*  
+**Modèle final retenu**\
+Variables principales : *age*, *cement*, *blast_furnace*, *fly_ash*, *water* (centrée pour réduire la colinéarité avec *water²*), *super_plast*\
+Interactions retenues :\
+- *age \* cement*\
+- *age \* blast_furnace*\
+- *age \* fly_ash*\
+- *water_c \* super_plast*\
 - *water_c²*
 
-
 Les résultats ci-dessous correspondent au modèle final ajusté, incluant les interactions retenues à partir de l’ACP, de la littérature et des critères AIC/BIC.
-
 
 ```{r, echo=FALSE}
 # Centrage de water
@@ -1401,11 +1425,7 @@ modele_complet <- glm(y_concrete_compresive ~
 summary(modele_complet)
 ```
 
-
-
 #### Comparaison des performances par validation croisée (10-fold)
-
-
 
 ```{r, echo=FALSE}
 set.seed(123)
@@ -1441,11 +1461,8 @@ cat("Erreur estimée par validation croisée (10-fold) - modèle final :", round
 
 ```
 
-
-Le modèle initial (basé uniquement sur les critères AIC/BIC) présente une erreur moyenne de 109.48.  
-Le modèle final, construit en combinant les critères AIC/BIC, les résultats de l’ACP et les apports de la littérature, a une erreur de 64.56.  
-
-
+Le modèle initial (basé uniquement sur les critères AIC/BIC) présente une erreur moyenne de 109.48.\
+Le modèle final, construit en combinant les critères AIC/BIC, les résultats de l’ACP et les apports de la littérature, a une erreur de 64.56.
 
 #### R2 ajusté
 
@@ -1469,8 +1486,8 @@ Le R² ajusté du modèle final est de 0.7768, ce qui signifie que le modèle ex
 
 ## Diagnostic du modèle final retenu
 
-
 ### Test de Durbin-Watson
+
 ```{r, echo=FALSE}
 # Centrage de la variable water
 bdd_final$water_c <- scale(bdd_final$water, center = TRUE, scale = FALSE)
@@ -1487,19 +1504,19 @@ modele_complet <- glm(y_concrete_compresive ~
                       data = bdd_final)
 ```
 
-
 ```{r, echo=FALSE}
 library(lmtest)
 
 dw <- dwtest(modele_complet)
 print(dw)
 ```
+
 ```{r, echo=FALSE}
 acf(modele_complet$residuals, main = "Autocorrélation des erreurs - modèle final")
 ```
-Le statistique de Durbin-Watson est égal à 1.22, avec une p-value très petite (< 2.2e-16).
-Cela signifie que les erreurs du modèle sont autocorrélées.
 
+Le statistique de Durbin-Watson est égal à 1.22, avec une p-value très petite (\< 2.2e-16).
+Cela signifie que les erreurs du modèle sont autocorrélées.
 
 ### Test de Breusch-Pagan
 
@@ -1508,6 +1525,7 @@ bp <- bptest(modele_complet)
 print(bp)
 
 ```
+
 Le test de Breusch-Pagan donne une statistique de 150.28 avec 11 degrés de liberté, et une p-value inférieure à 2.2e-16.
 Cela signifie que les erreurs du modèle ne sont pas homogènes : il y a hétéroscédasticité.
 
@@ -1517,13 +1535,16 @@ Cela signifie que les erreurs du modèle ne sont pas homogènes : il y a hétér
 sw <- shapiro.test(residuals(modele_complet))
 print(sw)
 ```
+
 Le test de Shapiro-Wilk donne une statistique de W = 0.99088 avec une p-value = 1.14e-05.
 Cette p-value étant inférieure à 0.05, on rejette l'hypothèse de normalité des résidus.
 
 ### Graphique : Résidus vs Valeurs ajustées
+
 ```{r, echo=FALSE}
 plot(modele_complet, 1)
 ```
+
 Le nuage de points est globalement centré autour de zéro, mais la courbe rouge montre une légère courbure.
 Cela suggère que la relation n’est pas parfaitement linéaire, malgré l’ajout d’interactions et de transformations.
 
@@ -1532,6 +1553,280 @@ Cela suggère que la relation n’est pas parfaitement linéaire, malgré l’aj
 ```{r, echo=FALSE}
 plot(modele_complet, 2)
 ```
+
 Les observations 338, 340 et 185 s’écartent de la droite dans la partie haute, ce qui montre quelques résidus extrêmes.
 Cela rejoint le résultat du test de Shapiro-Wilk, qui avait déjà indiqué que les résidus ne sont pas normaux.
+
+# Partie SAS
+
+## Analyse univariée en SAS
+
+### Vérification des valeurs manquantes
+
+```{verbatim}
+proc means data=bdd n nmiss; 
+    var y_concrete_compresive; 
+run;
+```
+
+Ce code affiche le nombre de valeurs présentes et manquantes pour la variable cible.
+
+### Distribution de la variable cible
+
+```{verbatim}
+proc univariate data=bdd;
+    var y_concrete_compresive;
+    histogram y_concrete_compresive / normal;
+    inset mean median std / position=ne;
+    title "Distribution de la variable à expliquer : Résistance du Béton";
+run;
+```
+
+Ce code génère un histogramme de la variable cible avec une courbe normale superposée et affiche les statistiques principales.
+
+---
+
+### Histogrammes des variables explicatives
+
+```{verbatim}
+%macro histo(var=);
+    proc sgplot data=bdd;
+        histogram &var;
+        title "Distribution de la variable &var";
+    run;
+%mend;
+
+%histo(var=cement);
+%histo(var=blast_furnace);
+%histo(var=fly_ash);
+%histo(var=water);
+%histo(var=super_plast);
+%histo(var=coarse);
+%histo(var=fine_aggr);
+%histo(var=age);
+```
+
+Ce code génère un histogramme pour chaque variable explicative afin de visualiser leur distribution.
+
+## Analyse bivariée en SAS
+
+### Nuages de points : lien entre chaque variable explicative et la variable cible
+
+```{verbatim}
+%macro scatter(var=);
+    proc sgplot data=bdd;
+        scatter x=&var y=y_concrete_compresive;
+        title "Lien entre &var et la résistance à la compression du béton";
+    run;
+%mend;
+
+%scatter(var=cement);
+%scatter(var=blast_furnace);
+%scatter(var=fly_ash);
+%scatter(var=water);
+%scatter(var=super_plast);
+%scatter(var=coarse);
+%scatter(var=fine_aggr);
+%scatter(var=age);
+```
+
+Ce code produit un nuage de points pour chaque variable explicative par rapport à la résistance du béton.
+
+### Corrélation de Pearson avec la variable cible
+
+```{verbatim}
+proc corr data=bdd;
+    var cement blast_furnace fly_ash water super_plast coarse fine_aggr age;
+    with y_concrete_compresive;
+    title "Corrélations de Pearson avec la variable cible";
+run;
+```
+
+Ce code calcule la corrélation linéaire entre chaque variable explicative et la variable dépendante.
+
+### Matrice de corrélation entre variables explicatives
+
+```{verbatim}
+proc corr data=bdd plots(maxpoints=none)=matrix(histogram);
+    var cement blast_furnace fly_ash water super_plast coarse fine_aggr age;
+    title "Matrice de corrélation entre variables explicatives";
+run;
+```
+
+Ce code affiche une matrice de corrélation et un histogramme pour chaque variable explicative.
+
+---
+
+## Analyse multivariée en SAS
+
+### Standardisation des variables explicatives
+
+```{verbatim}
+proc standard data=bdd mean=0 std=1 out=bdd_std;
+    var cement blast_furnace fly_ash water super_plast coarse fine_aggr age;
+run;
+```
+
+Ce code standardise les variables explicatives pour une ACP correcte.
+
+### Analyse en Composantes Principales
+
+```{verbatim}
+proc princomp data=bdd_std out=acp_scores plots=all;
+    var cement blast_furnace fly_ash water super_plast coarse fine_aggr age;
+    title "Analyse en Composantes Principales (ACP)";
+run;
+```
+
+Ce code lance une ACP et génère automatiquement les représentations graphiques des individus et variables.
+
+### Projection des individus sur le plan factoriel (1,2)
+
+```{verbatim}
+proc sgplot data=acp_scores;
+    scatter x=prin1 y=prin2;
+    title "Projection des individus sur le plan (1,2)";
+run;
+```
+
+Ce code trace les individus dans l’espace des deux premières composantes principales.
+
+### Corrélations entre variables et axes principaux
+
+```{verbatim}
+proc corr data=acp_scores noprob;
+    var cement blast_furnace fly_ash water super_plast coarse fine_aggr age;
+    with prin1 prin2;
+    title "Corrélation des variables avec les axes principaux (ACP)";
+run;
+```
+
+Ce code permet de voir quelles variables sont les plus corrélées avec les axes principaux.
+
+---
+
+## Ingénierie des données en SAS
+
+### Filtrage des valeurs extrêmes avec la règle des 1.5\*IQR
+
+```{verbatim}
+/* Superplasticizer */
+proc univariate data=bdd noprint;
+    var super_plast;
+    output out=iqr_sp pctlpts=25 75 pctlpre=Q;
+run;
+
+data _null_;
+    set iqr_sp;
+    call symputx('seuil_sup_sp', Q75 + 1.5*(Q75 - Q25));
+run;
+
+data bdd_ing;
+    set bdd;
+    if super_plast <= &seuil_sup_sp;
+run;
+
+/* Age */
+proc univariate data=bdd_ing noprint;
+    var age;
+    output out=iqr_age pctlpts=25 75 pctlpre=Q;
+run;
+
+data _null_;
+    set iqr_age;
+    call symputx('seuil_sup_age', Q75 + 1.5*(Q75 - Q25));
+run;
+
+data bdd_ing;
+    set bdd_ing;
+    if age <= &seuil_sup_age;
+run;
+```
+
+Ce code applique un nettoyage basé sur les règles de l’IQR pour exclure les valeurs extrêmes de deux variables clés.
+
+---
+
+## Régression linéaire en SAS
+
+### Ajustement du modèle
+
+```{verbatim}
+proc reg data=bdd_ing;
+    model y_concrete_compresive = cement blast_furnace fly_ash water super_plast coarse fine_aggr age;
+    title "Modèle de régression linéaire multiple - Complet (bdd_ing)";
+run;
+quit;
+```
+
+Ce code ajuste un modèle de régression linéaire multiple avec les 8 variables explicatives.
+
+### Test de Durbin-Watson (autocorrélation)
+
+```{verbatim}
+proc reg data=bdd_ing;
+    model y_concrete_compresive = cement blast_furnace fly_ash water super_plast coarse fine_aggr age / dw;
+    title "Test de Durbin-Watson pour l'autocorrélation des erreurs";
+run;
+quit;
+```
+
+Ce code permet de détecter une éventuelle autocorrélation des résidus (test DW).
+
+### Graphe des résidus
+
+```{verbatim}
+proc autoreg data=bdd_ing;
+    model y_concrete_compresive = cement blast_furnace fly_ash water super_plast coarse fine_aggr age;
+    output out=autocor_res r=resid;
+run;
+
+data autocor_res;
+    set autocor_res;
+    obs + 1;
+run;
+
+proc sgplot data=autocor_res;
+    series x=obs y=resid;
+    title "Autocorrélation des erreurs ";
+run;
+```
+
+Ces blocs permettent d'afficher la série des résidus.
+
+### ACF des résidus
+
+```{verbatim}
+proc arima data=autocor_res;
+    identify var=resid nlag=30;
+    title "ACF des résidus - équivalent R acf()";
+run;
+```
+
+Ce code affiche la fonction d’autocorrélation des résidus.
+
+### Test de Breusch-Pagan (hétéroscédasticité)
+
+```{verbatim}
+proc reg data=bdd_ing;
+    model y_concrete_compresive = cement blast_furnace fly_ash water super_plast coarse fine_aggr age / white;
+    title "Test de Breusch-Pagan pour l'homoscédasticité";
+run;
+quit;
+```
+
+Ce code permet de tester l'hétéroscédasticité.
+
+### Test de normalité des résidus
+
+```{verbatim}
+proc univariate data=autocor_res normal;
+    var resid;
+    title "Test de Shapiro-Wilk pour la normalité des résidus";
+run;
+```
+
+Ce code réalise un test de normalité (Shapiro-Wilk) sur les résidus du modèle.
+
+
 
